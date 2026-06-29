@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0b2f5c;
+      --navy-mid: #144d7c;
+      --gold: #ffcd7e;
+      --gold-dark: #e0a020;
+      --bg: #eef2f8;
+      --white: #ffffff;
+      --text: #1a2c3e;
+      --muted: #5a6e85;
+      --border: #dde4f0;
+      --input-bg: #f7f9fc;
+      --error: #c0392b;
+      --success: #1a6b3c;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 7px 18px;
+      border-radius: 30px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .nav-link.active { background: var(--gold); color: var(--navy); }
+
+    /* ── PAGE LAYOUT ── */
+    .page {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px 60px;
+    }
+
+    .form-card {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px -10px rgba(11,47,92,0.15);
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+    }
+
+    /* ── FORM HEADER ── */
+    .form-header {
+      background: linear-gradient(115deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 28px 32px 22px;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+    }
+
+    .hologram-strip {
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #ffd966, #ffd966 12px, #ffe5a3 12px, #ffe5a3 24px);
+    }
+
+    .form-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .form-header p {
+      color: rgba(255,255,220,0.8);
+      font-size: 0.78rem;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* ── FORM BODY ── */
+    .form-body {
+      padding: 30px 32px 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(20,77,124,0.1);
+    }
+
+    input[type="file"] {
+      cursor: pointer;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input[type="file"]::-webkit-file-upload-button {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background 0.2s;
+    }
+
+    input[type="file"]::-webkit-file-upload-button:hover {
+      background: var(--navy-mid);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.72rem;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* ── SUBMIT ── */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(115deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(11,47,92,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(11,47,92,0.3);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    /* Photo preview */
+    .preview-wrap {
+      display: none;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .preview-wrap img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 16px; }
+      .form-body { padding: 22px 20px 26px; }
+      .form-header { padding: 22px 20px 18px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="{% url 'create_id' %}" class="nav-brand">🪪 ID MAKER</a>
+    <div class="nav-links">
+      <a href="{% url 'create_id' %}" class="nav-link active">＋ Create</a>
+      <a href="{% url 'all_ids' %}" class="nav-link">📋 All Cards</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Create ID Card</h1>
+        <p>Fill in the details below to generate a student ID card</p>
+      </div>
+      <div class="hologram-strip"></div>
+
+      <div class="form-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Photo -->
+          <div class="form-group">
+            <label>📷 Photo</label>
+            {{ form.photo }}
+            {% if form.photo.errors %}
+              <div class="error-msg">{{ form.photo.errors|join:", " }}</div>
+            {% endif %}
+            <div class="preview-wrap" id="previewWrap">
+              <img id="photoPreview" src="" alt="Preview"/>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Name -->
+          <div class="form-group">
+            <label>Full Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+              <div class="error-msg">{{ form.name.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Gender + Class -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Gender</label>
+              {{ form.gender }}
+              {% if form.gender.errors %}
+                <div class="error-msg">{{ form.gender.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label>Class</label>
+              {{ form.student_class }}
+              {% if form.student_class.errors %}
+                <div class="error-msg">{{ form.student_class.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Section -->
+          <div class="form-group">
+            <label>Section</label>
+            {{ form.section }}
+            {% if form.section.errors %}
+              <div class="error-msg">{{ form.section.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label>Address</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+              <div class="error-msg">{{ form.address.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Non-field errors -->
+          {% if form.non_field_errors %}
+            <div class="error-msg" style="margin-bottom:12px;">{{ form.non_field_errors|join:", " }}</div>
+          {% endif %}
+
+          <button type="submit" class="submit-btn">
+            🪪 Generate ID Card
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Live photo preview
+    const fileInput = document.querySelector('input[type="file"]');
+    const previewWrap = document.getElementById('previewWrap');
+    const preview = document.getElementById('photoPreview');
+
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = e => {
+            preview.src = e.target.result;
+            previewWrap.style.display = 'flex';
+          };
+          reader.readAsDataURL(file);
+        } else {
+          previewWrap.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

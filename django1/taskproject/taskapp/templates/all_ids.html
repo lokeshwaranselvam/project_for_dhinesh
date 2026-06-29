@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All ID Cards</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0b2f5c;
+      --navy-mid: #144d7c;
+      --gold: #ffcd7e;
+      --gold-dark: #e0a020;
+      --bg: #eef2f8;
+      --white: #ffffff;
+      --text: #1a2c3e;
+      --muted: #5a6e85;
+      --border: #dde4f0;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 7px 18px;
+      border-radius: 30px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .nav-link.active { background: var(--gold); color: var(--navy); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(115deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-bottom: 4px solid var(--gold);
+      padding: 28px 40px 22px;
+    }
+
+    .hologram-strip {
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #ffd966, #ffd966 12px, #ffe5a3 12px, #ffe5a3 24px);
+    }
+
+    .page-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.55rem;
+    }
+
+    .page-header p {
+      color: rgba(255,255,220,0.8);
+      font-size: 0.78rem;
+      margin-top: 5px;
+    }
+
+    .create-btn {
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      white-space: nowrap;
+    }
+
+    .create-btn:hover {
+      background: #f0bc60;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ── COUNT BADGE ── */
+    .count-bar {
+      padding: 16px 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+      padding: 24px 40px 60px;
+    }
+
+    /* ── ID CARD ── */
+    .card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -10px rgba(11,47,92,0.18), 0 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 50px -12px rgba(11,47,92,0.25);
+    }
+
+    .card-header {
+      background: linear-gradient(115deg, var(--navy) 0%, var(--navy-mid) 50%, #1b5e8a 100%);
+      color: white;
+      padding: 18px 15px 14px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .card-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .card-header .sub {
+      font-size: 0.6rem;
+      opacity: 0.9;
+      margin-top: 5px;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      color: #ffefcf;
+    }
+
+    .card-hologram {
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #ffd966, #ffd966 15px, #ffe5a3 15px, #ffe5a3 30px);
+    }
+
+    .card-photo {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 6px;
+    }
+
+    .photo-frame {
+      background: white;
+      padding: 4px;
+      border-radius: 50%;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.22);
+      border: 2px solid var(--gold);
+    }
+
+    .photo-frame img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+      display: block;
+      background: #f0f4f9;
+    }
+
+    .card-details {
+      padding: 6px 18px 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef2f8;
+    }
+
+    .detail-label {
+      width: 65px;
+      font-weight: 800;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5a6e85;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 30px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-left: 12px;
+      word-break: break-word;
+    }
+
+    .extra-info {
+      background: #fafcff;
+      margin: 10px 0 6px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #e9edf4;
+      display: flex;
+    }
+
+    .info-item .info-label {
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #7c8ea0;
+      letter-spacing: 0.4px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .info-item .info-text {
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: #1e3a5f;
+    }
+
+    .signature-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px 12px;
+      border-top: 1px solid #eef2f9;
+      background: var(--white);
+    }
+
+    .signature-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-icon {
+      width: 32px;
+      height: 24px;
+      background: linear-gradient(145deg, #2c3e4e, #1e2e3c);
+      border-radius: 6px;
+    }
+
+    .signature-text { font-size: 0.55rem; color: #5a6e85; }
+    .signature-line { border-top: 1px solid #9aabbc; width: 75px; margin-top: 3px; }
+    .signature-name { font-family: 'Courier New', monospace; font-size: 0.65rem; font-weight: 600; color: #2c4c6e; }
+
+    .validity { text-align: right; }
+    .valid-label { font-size: 0.5rem; color: #7c8e9f; text-transform: uppercase; display: block; }
+    .valid-date { font-weight: 800; font-size: 0.7rem; color: #1f5e8e; }
+
+    .card-footer-note {
+      background: #fef8ed;
+      text-align: center;
+      font-size: 0.5rem;
+      padding: 7px;
+      color: #b6874b;
+      border-top: 1px solid #fee6c5;
+      font-weight: 500;
+    }
+
+    /* Glossy overlay */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 15%, rgba(255,255,245,0.07) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+      border-radius: 28px;
+    }
+
+    /* ── CARD ACTIONS ── */
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .action-btn {
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-view {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: white;
+      box-shadow: 0 6px 16px rgba(11,47,92,0.22);
+    }
+
+    .btn-view:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(11,47,92,0.28);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #1a6b3c, #0f4d2b);
+      color: white;
+      box-shadow: 0 6px 16px rgba(26,107,60,0.22);
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(26,107,60,0.28);
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      @page { size: 85.6mm 120mm; margin: 0; }
+
+      body { background: white !important; }
+
+      nav, .page-header, .count-bar, .card-actions,
+      .print-hidden { display: none !important; }
+
+      .grid {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .card-wrap { page-break-after: always; break-after: page; }
+
+      .card {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+        width: 100% !important;
+      }
+
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      .card-header {
+        background: linear-gradient(115deg, #0b2f5c 0%, #144d7c 50%, #1b5e8a 100%) !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .page-header { padding: 20px 20px 16px; }
+      .count-bar { padding: 12px 20px 0; }
+      .grid { padding: 20px 16px 50px; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="{% url 'create_id' %}" class="nav-brand">🪪 ID MAKER</a>
+    <div class="nav-links">
+      <a href="{% url 'create_id' %}" class="nav-link">＋ Create</a>
+      <a href="{% url 'all_ids' %}" class="nav-link active">📋 All Cards</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>All ID Cards</h1>
+        <p>Browse and download all generated student ID cards</p>
+      </div>
+      <a href="{% url 'create_id' %}" class="create-btn">＋ Create New</a>
+    </div>
+  </div>
+  <div class="hologram-strip"></div>
+
+  <!-- Count -->
+  <div class="count-bar print-hidden">
+    <span class="count-badge">{{ cards|length }} CARD{{ cards|length|pluralize }} FOUND</span>
+  </div>
+
+  <!-- Grid of ID Cards -->
+  <div class="grid">
+
+    {% if cards %}
+      {% for card in cards %}
+      <div class="card-wrap" id="card-{{ card.pk }}">
+
+        <!-- The ID Card (same format as view_id.html) -->
+        <div class="card">
+          <div class="card-header">
+            <h2>STUDENT ID CARD</h2>
+            <div class="sub">VERIFIED • INSTITUTIONAL ACCESS</div>
+          </div>
+          <div class="card-hologram"></div>
+
+          <div class="card-photo">
+            <div class="photo-frame">
+              <img
+                src="{{ card.photo.url }}"
+                alt="Photo"
+                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'90\' height=\'90\' viewBox=\'0 0 90 90\'%3E%3Ccircle cx=\'45\' cy=\'45\' r=\'45\' fill=\'%234b7aa1\'/%3E%3Ctext x=\'45\' y=\'62\' font-size=\'34\' text-anchor=\'middle\' fill=\'white\' font-family=\'Arial\'%3E👤%3C/text%3E%3C/svg%3E';"
+              />
+            </div>
+          </div>
+
+          <div class="card-details">
+            <div class="detail-row">
+              <div class="detail-label">NAME</div>
+              <div class="detail-value">{{ card.name }}</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">GENDER</div>
+              <div class="detail-value">{{ card.gender }}</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">ADDRESS</div>
+              <div class="detail-value">{{ card.address }}</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">CLASS</div>
+              <div class="detail-value">{{ card.student_class }}</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">SECTION</div>
+              <div class="detail-value">{{ card.section }}</div>
+            </div>
+
+            <div class="extra-info">
+              <div class="info-item">
+                <span class="info-label">ID NUMBER</span>
+                <span class="info-text">STU-{{ card.pk|stringformat:"04d" }}-{{ card.pk }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="signature-strip">
+            <div class="signature-area">
+              <div class="chip-icon"></div>
+              <div>
+                <div class="signature-text">AUTHORIZED SIGNATURE</div>
+                <div class="signature-line"></div>
+                <div class="signature-name">Registrar Office</div>
+              </div>
+            </div>
+            <div class="validity">
+              <span class="valid-label">VALID UPTO</span>
+              <div class="valid-date">AUG 2028</div>
+            </div>
+          </div>
+
+          <div class="card-footer-note">
+            This card is property of institution • Report if lost
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card-actions print-hidden">
+          <a href="{% url 'view_id' card.pk %}" class="action-btn btn-view">👁 View</a>
+          <button class="action-btn btn-download" onclick="downloadCard('{{ card.pk }}', '{{ card.name }}')">⬇ PDF</button>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🪪</div>
+        <h2>No ID Cards Yet</h2>
+        <p>You haven't created any ID cards. Get started by creating your first one.</p>
+        <a href="{% url 'create_id' %}" class="action-btn btn-view" style="display:inline-flex;">＋ Create First Card</a>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <script>
+    function downloadCard(pk, name) {
+      // Open view_id page in a new tab, then let user print-to-PDF from there
+      // This ensures the single card full-page print matches view_id.html exactly
+      const url = `/card/${pk}/`;
+      const win = window.open(url, '_blank');
+      if (win) {
+        win.focus();
+        // Slight delay so page loads before print dialog opens
+        win.addEventListener('load', function () {
+          win.document.title = 'ID_Card_' + name.replace(/\s+/g, '_');
+          setTimeout(() => win.print(), 600);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
